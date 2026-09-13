@@ -5,16 +5,14 @@ const PRODUCT_ENV_KEYS = {
   'weighted-blanket': 'QUARTZMAT_WEIGHTED_BLANKET_PRICE'
 };
 
-const DEFAULT_PRICES = {
-  'quartzmat-bed': 69990,
-  'quartzmat-covers': 16990,
-  'quartzmat-kids': 16990,
-  'weighted-blanket': 62990
-};
-
-function readPrice(envKey, fallback) {
+// No hay precios por defecto a propósito: un fallback silencioso haría que la
+// tienda cobrara un monto que Katherine nunca aprobó. Si falta la variable, el
+// checkout falla con un mensaje explícito en vez de inventar un precio.
+function readPrice(envKey) {
   const raw = process.env[envKey];
-  if (!raw) return fallback;
+  if (!raw) {
+    throw new Error(`Falta configurar ${envKey}: el precio debe definirse como variable de entorno antes de habilitar el checkout.`);
+  }
   const value = Number(raw);
   if (!Number.isFinite(value) || value <= 0 || !Number.isInteger(value)) {
     throw new Error(`${envKey} debe ser un precio entero positivo en CLP.`);
@@ -26,7 +24,7 @@ export function getServerCatalog() {
   return Object.fromEntries(
     Object.entries(PRODUCT_ENV_KEYS).map(([id, envKey]) => [
       id,
-      { id, envKey, price: readPrice(envKey, DEFAULT_PRICES[id]) }
+      { id, envKey, price: readPrice(envKey) }
     ])
   );
 }

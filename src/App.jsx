@@ -235,7 +235,6 @@ function App() {
       <footer>
         <a className="brand brand--footer" href="#inicio"><span className="brand__mark">Q</span><b>QuartzMat</b></a>
         <p>Bienestar impulsado por la fuerza natural del cuarzo.</p>
-        <small>Versión ajustada con imágenes, precios históricos visibles y catálogo más claro.</small>
       </footer>
 
       <CartDrawer open={cartOpen} items={cart} onClose={() => setCartOpen(false)} onQty={changeQty} onRemove={removeItem} />
