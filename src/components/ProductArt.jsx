@@ -1,3 +1,5 @@
+const base = import.meta.env.BASE_URL;
+
 export default function ProductArt({ variant = 'bed' }) {
   const labels = {
     bed: 'QuartzMat',
@@ -6,9 +8,17 @@ export default function ProductArt({ variant = 'bed' }) {
     blanket: 'Manta'
   };
 
-  // Las fotos del repositorio (quartzmat-portatil.webp y quartzmat-funda.webp) están
-  // dañadas. Al reemplazarlas, agregar aquí: bed: { src: `${base}images/...`, alt: '...' }
-  const realImages = {};
+  // Faltan fotos reales de QuartzMat Niños y mantas de peso: agregarlas aquí (kids, blanket).
+  const realImages = {
+    bed: {
+      src: `${base}images/quartzmat-portatil.webp`,
+      alt: 'QuartzMat plegada en su bolso de tela con el logo de la marca'
+    },
+    cover: {
+      src: `${base}images/quartzmat-funda.webp`,
+      alt: 'Detalle de la etiqueta y la tela de una funda QuartzMat'
+    }
+  };
 
   if (realImages[variant]) {
     return (

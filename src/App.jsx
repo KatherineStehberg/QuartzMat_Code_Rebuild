@@ -1,8 +1,10 @@
 import { useMemo, useState } from 'react';
-import { ShoppingBag, Menu, X, ArrowRight, Sparkles, Leaf, HeartHandshake, MapPin } from 'lucide-react';
+import { ShoppingBag, Menu, X, ArrowRight, MapPin } from 'lucide-react';
 import { products } from './data/products';
 import ProductArt from './components/ProductArt';
 import CartDrawer from './components/CartDrawer';
+
+const base = import.meta.env.BASE_URL;
 
 const nav = [
   ['QuartzMat', '#quartzmat-bed'],
@@ -103,14 +105,13 @@ function App() {
             </div>
           </div>
           <div className="hero__visual">
-            <div className="hero-mat">
-              <span className="hero-mat__glow" />
-              <span className="hero-mat__quartz q1" />
-              <span className="hero-mat__quartz q2" />
-              <span className="hero-mat__quartz q3" />
-              <span className="hero-mat__quartz q4" />
-              <span className="hero-mat__label">QUARTZMAT</span>
-            </div>
+            <img
+              className="hero-photo"
+              src={`${base}images/quartzmat-descanso.webp`}
+              alt="Mujer descansando sobre una QuartzMat en un jardín"
+              width="902"
+              height="922"
+            />
             <div className="floating-note">
               <span>Portátil</span>
               <span>Plegable</span>
@@ -168,7 +169,7 @@ function App() {
           </div>
           <div className="benefit-grid">
             <article>
-              <HeartHandshake size={28} />
+              <img className="benefit-icon" src={`${base}images/icono-bienestar.webp`} alt="" width="84" height="84" />
               <h3>Bienestar</h3>
               <p>
                 El cuarzo es valorado por acompañar estados de calma y relajación profunda.
@@ -177,7 +178,7 @@ function App() {
               </p>
             </article>
             <article>
-              <Sparkles size={28} />
+              <img className="benefit-icon" src={`${base}images/icono-equilibrio.webp`} alt="" width="84" height="84" />
               <h3>Equilibrio</h3>
               <p>
                 El contacto con el cuarzo favorece una experiencia de estabilidad y armonía.
@@ -186,7 +187,7 @@ function App() {
               </p>
             </article>
             <article>
-              <Leaf size={28} />
+              <img className="benefit-icon" src={`${base}images/icono-uso.webp`} alt="" width="84" height="84" />
               <h3>Uso consciente</h3>
               <p>
                 Diseñado para integrarse fácilmente en tu día a día. Úsalo en casa, al aire libre,
@@ -209,7 +210,7 @@ function App() {
               Naturaleza y calma en un espacio que puedes llevar contigo, en casa o al aire libre.
             </p>
           </div>
-          <div className="story-panel">
+          <div className="story-panel" style={{ backgroundImage: `linear-gradient(rgba(34,35,33,.38), rgba(34,35,33,.38)), url(${base}images/quartzmat-yoga.webp)` }}>
             <blockquote>“Respira, descansa, equilibra.”</blockquote>
           </div>
         </section>

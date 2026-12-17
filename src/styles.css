@@ -43,7 +43,7 @@ a { color: inherit; text-decoration: none; }
 }
 .brand { display: inline-flex; gap: .7rem; align-items: center; }
 .brand__mark {
-  width: 44px; height: 44px; border-radius: 50%;
+  width: 72px; height: 72px; flex: none; border-radius: 50%;
   display: grid; place-items: center;
   background: white;
   border: 1px solid rgba(85,83,99,.14);
@@ -106,19 +106,7 @@ a { color: inherit; text-decoration: none; }
 .btn:disabled { opacity:.55; cursor:not-allowed; transform:none; box-shadow:none; }
 
 .hero__visual { position:relative; min-height:480px; display:grid; place-items:center; }
-.hero-mat {
-  width:min(430px, 82vw); height:300px; position:relative;
-  background:linear-gradient(145deg, #c9d7cb, #8ea593);
-  border-radius:50px 50px 24px 24px;
-  transform:perspective(800px) rotateX(58deg) rotateZ(-13deg);
-  box-shadow: 0 55px 75px rgba(46,58,50,.2);
-  overflow:hidden;
-}
-.hero-mat::before { content:""; position:absolute; inset:12%; border:1px solid rgba(255,255,255,.45); border-radius:30px; }
-.hero-mat__glow { position:absolute; inset:0; background:radial-gradient(circle at 40% 30%, rgba(255,255,255,.55), transparent 45%); }
-.hero-mat__quartz { position:absolute; width:42px; height:42px; border-radius:50%; background:rgba(255,255,255,.75); box-shadow:0 0 30px rgba(255,255,255,.55); }
-.q1 { top:30%; left:22%; } .q2 { top:25%; right:25%; } .q3 { bottom:24%; left:39%; } .q4 { bottom:28%; right:18%; }
-.hero-mat__label { position:absolute; bottom:8%; left:10%; letter-spacing:.25em; font-size:.8rem; color:rgba(255,255,255,.85); }
+.hero-photo { width:min(480px, 82vw); height:auto; aspect-ratio:1; object-fit:cover; border-radius:50%; box-shadow:var(--shadow); }
 .floating-note {
   position:absolute; right:0; bottom:5%; background:white; border-radius:20px; box-shadow:var(--shadow);
   padding:1rem 1.2rem; display:flex; flex-direction:column; font-size:.86rem;
@@ -132,7 +120,7 @@ a { color: inherit; text-decoration: none; }
 
 .product-grid { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:1.2rem; }
 .product-card { background:white; border-radius:var(--radius-lg); overflow:hidden; box-shadow:var(--shadow); border:1px solid rgba(85,83,99,.06); }
-.product-art { height:280px; position:relative; overflow:hidden; background:linear-gradient(135deg, #dfe7df, #b9c9ba); }
+.product-art { height:320px; position:relative; overflow:hidden; background:linear-gradient(135deg, #dfe7df, #b9c9ba); }
 .product-art--cover { background:linear-gradient(135deg, #d8cfc4, #b7a798); }
 .product-art--kids { background:linear-gradient(135deg, #e8e3ee, #c7d7d0); }
 .product-art--blanket { background:linear-gradient(135deg, #dfe3e4, #a8b8b8); }
@@ -153,14 +141,14 @@ a { color: inherit; text-decoration: none; }
 .wellness { background:#e9ece7; }
 .benefit-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; }
 .benefit-grid article { background:rgba(255,255,255,.7); padding:2rem; border-radius:var(--radius-md); }
-.benefit-grid svg { color:var(--teal); }
+.benefit-icon { display:block; width:84px; height:84px; object-fit:contain; }
 .benefit-grid h3 { font-family:'Playfair Display',serif; font-size:1.7rem; margin:.8rem 0 .5rem; }
 .benefit-grid p { color:#5d5e59; margin:0; }
 .wellness-note { max-width:800px; font-size:.78rem; color:#6d6d68; margin-top:2rem; }
 
 .story { display:grid; grid-template-columns:1fr 1fr; gap:3rem; align-items:center; padding:clamp(5rem,10vw,9rem) max(6vw,1.2rem); }
 .story p { color:#62615c; max-width:60ch; }
-.story-panel { min-height:340px; display:grid; place-items:center; background:linear-gradient(145deg, #555363, #008282); border-radius:var(--radius-lg); padding:2rem; }
+.story-panel { min-height:340px; display:grid; place-items:center; background:linear-gradient(145deg, #555363, #008282) center/cover; border-radius:var(--radius-lg); padding:2rem; }
 .story blockquote { margin:0; color:white; font-family:'Playfair Display',serif; font-size:clamp(2rem,4vw,4rem); text-align:center; }
 
 .contact { display:flex; justify-content:space-between; gap:2rem; align-items:center; }
@@ -214,6 +202,5 @@ footer p, footer small { margin:0; color:#c9c9c4; }
   .hero { min-height:auto; padding-top:4rem; }
   .hero h1 { font-size:3rem; }
   .hero__visual { min-height:300px; }
-  .hero-mat { height:220px; }
   .product-art { height:220px; }
 }
