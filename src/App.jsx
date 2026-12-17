@@ -210,9 +210,16 @@ function App() {
               Naturaleza y calma en un espacio que puedes llevar contigo, en casa o al aire libre.
             </p>
           </div>
-          <div className="story-panel" style={{ backgroundImage: `linear-gradient(rgba(34,35,33,.38), rgba(34,35,33,.38)), url(${base}images/quartzmat-yoga.webp)` }}>
+          <figure className="story-panel">
+            <img
+              src={`${base}images/quartzmat-meditacion.webp`}
+              alt="Mujer meditando sentada sobre una QuartzMat extendida en un jardín"
+              width="1300"
+              height="893"
+              loading="lazy"
+            />
             <blockquote>“Respira, descansa, equilibra.”</blockquote>
-          </div>
+          </figure>
         </section>
 
         <section className="contact section" id="contacto">

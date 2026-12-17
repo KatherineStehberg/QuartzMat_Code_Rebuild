@@ -148,8 +148,9 @@ a { color: inherit; text-decoration: none; }
 
 .story { display:grid; grid-template-columns:1fr 1fr; gap:3rem; align-items:center; padding:clamp(5rem,10vw,9rem) max(6vw,1.2rem); }
 .story p { color:#62615c; max-width:60ch; }
-.story-panel { min-height:340px; display:grid; place-items:center; background:linear-gradient(145deg, #555363, #008282) center/cover; border-radius:var(--radius-lg); padding:2rem; }
-.story blockquote { margin:0; color:white; font-family:'Playfair Display',serif; font-size:clamp(2rem,4vw,4rem); text-align:center; }
+.story-panel { margin:0; border-radius:var(--radius-lg); overflow:hidden; background:#252624; box-shadow:var(--shadow); }
+.story-panel img { display:block; width:100%; height:auto; }
+.story blockquote { margin:0; padding:1.2rem 1.5rem 1.4rem; color:white; font-family:'Playfair Display',serif; font-size:clamp(1.35rem,2.3vw,2.1rem); line-height:1.25; text-align:center; }
 
 .contact { display:flex; justify-content:space-between; gap:2rem; align-items:center; }
 .contact-card { display:flex; gap:1rem; align-items:center; background:white; padding:1.3rem 1.5rem; border-radius:20px; box-shadow:var(--shadow); min-width:min(100%,390px); }
