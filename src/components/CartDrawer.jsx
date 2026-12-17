@@ -47,9 +47,9 @@ export default function CartDrawer({ open, items, onClose, onQty, onRemove }) {
             <div className="drawer__footer">
               <p>{count} producto{count !== 1 ? 's' : ''} seleccionado{count !== 1 ? 's' : ''}</p>
               <button className="btn btn--primary btn--full" disabled>
-                Checkout — conectar Flow
+                Pago en línea próximamente
               </button>
-              <small>La integración real de pago debe hacerse desde backend, nunca exponiendo claves secretas en el navegador.</small>
+              <small>Vista previa del sitio: el pago aún no está habilitado.</small>
             </div>
           </>
         )}

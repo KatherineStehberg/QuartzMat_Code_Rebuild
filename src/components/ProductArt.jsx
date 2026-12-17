@@ -1,3 +1,5 @@
+const base = import.meta.env.BASE_URL;
+
 export default function ProductArt({ variant = 'bed' }) {
   const labels = {
     bed: 'QuartzMat',
@@ -8,11 +10,11 @@ export default function ProductArt({ variant = 'bed' }) {
 
   const realImages = {
     bed: {
-      src: '/images/quartzmat-portatil.webp',
+      src: `${base}images/quartzmat-portatil.webp`,
       alt: 'QuartzMat portátil en su bolsa de transporte'
     },
     cover: {
-      src: '/images/quartzmat-funda.webp',
+      src: `${base}images/quartzmat-funda.webp`,
       alt: 'Detalle de funda y etiqueta QuartzMat'
     }
   };

@@ -192,8 +192,8 @@ function App() {
             </article>
           </div>
           <p className="wellness-note">
-            QuartzMat se presenta como producto de bienestar y descanso. El sitio evita afirmar
-            beneficios médicos o terapéuticos no demostrados y no reemplaza atención profesional.
+            QuartzMat es un producto de bienestar y descanso. No es un dispositivo médico ni
+            reemplaza la atención profesional.
           </p>
         </section>
 
@@ -202,9 +202,7 @@ function App() {
             <span className="eyebrow">Una pausa que se mueve contigo</span>
             <h2>Extiende. Recuéstate. Respira.</h2>
             <p>
-              La dirección visual recuperada de QuartzMat combina naturaleza, calma y una estética
-              limpia. Esta versión en código mantiene ese espíritu, pero prioriza la claridad comercial,
-              accesibilidad y rendimiento.
+              Naturaleza y calma en un espacio que puedes llevar contigo, en casa o al aire libre.
             </p>
           </div>
           <div className="story-panel">

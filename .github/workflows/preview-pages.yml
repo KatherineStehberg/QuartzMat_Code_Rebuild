@@ -1,0 +1,30 @@
+name: Vista previa en GitHub Pages
+on:
+  push:
+    branches: [preview-clienta]
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run build
+        env:
+          SITE_BASE: /QuartzMat_Code_Rebuild/
+      - name: Publicar dist en gh-pages
+        run: |
+          # La vista previa no debe aparecer en buscadores
+          sed -i 's|<head>|<head><meta name="robots" content="noindex, nofollow" />|' dist/index.html
+          touch dist/.nojekyll
+          cd dist
+          git init -q -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Vista previa ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages
