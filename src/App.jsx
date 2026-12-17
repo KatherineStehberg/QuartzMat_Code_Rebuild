@@ -105,12 +105,18 @@ function App() {
             </div>
           </div>
           <div className="hero__visual">
-            <img
-              className="hero-photo"
-              src={`${base}images/quartzmat-descanso.webp`}
-              alt="Mujer descansando sobre una QuartzMat en un jardín"
-              width="902"
-              height="922"
+            <video
+              className="hero-video"
+              src={`${base}videos/quartzmat-descanso.mp4`}
+              poster={`${base}images/quartzmat-video-poster.webp`}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              width="720"
+              height="1280"
+              aria-label="Mujer descansando sobre una QuartzMat en un jardín"
             />
             <div className="floating-note">
               <span>Portátil</span>
