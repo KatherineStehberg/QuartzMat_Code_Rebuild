@@ -1,5 +1,3 @@
-const base = import.meta.env.BASE_URL;
-
 export default function ProductArt({ variant = 'bed' }) {
   const labels = {
     bed: 'QuartzMat',
@@ -8,16 +6,9 @@ export default function ProductArt({ variant = 'bed' }) {
     blanket: 'Manta'
   };
 
-  const realImages = {
-    bed: {
-      src: `${base}images/quartzmat-portatil.webp`,
-      alt: 'QuartzMat portátil en su bolsa de transporte'
-    },
-    cover: {
-      src: `${base}images/quartzmat-funda.webp`,
-      alt: 'Detalle de funda y etiqueta QuartzMat'
-    }
-  };
+  // Las fotos del repositorio (quartzmat-portatil.webp y quartzmat-funda.webp) están
+  // dañadas. Al reemplazarlas, agregar aquí: bed: { src: `${base}images/...`, alt: '...' }
+  const realImages = {};
 
   if (realImages[variant]) {
     return (
