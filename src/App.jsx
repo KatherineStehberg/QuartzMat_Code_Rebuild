@@ -5,8 +5,8 @@ import ProductArt from './components/ProductArt';
 import CartDrawer from './components/CartDrawer';
 
 const nav = [
-  ['QuartzMat', '#productos'],
-  ['Mantas de peso', '#productos'],
+  ['QuartzMat', '#quartzmat-bed'],
+  ['Mantas de peso', '#weighted-blanket'],
   ['Productos', '#productos'],
   ['Beneficios del cuarzo', '#bienestar'],
   ['Contacto', '#contacto']
@@ -124,14 +124,15 @@ function App() {
             <span className="eyebrow">Nuestros productos</span>
             <h2>Elige cómo quieres hacer espacio para tu pausa</h2>
             <p>
-              Antes de hablar de beneficios, queremos que veas claramente qué puedes comprar.
-              Una experiencia simple, directa y fácil de entender.
+              QuartzMat es una cama de cuarzo portátil y plegable, diseñada para acompañar distintos
+              momentos de descanso y pausa consciente. Puede utilizarse para meditar, descansar en casa,
+              recostarse mientras se ve una película o disfrutar una pausa al aire libre.
             </p>
           </div>
 
           <div className="product-grid">
             {products.map(product => (
-              <article className="product-card" key={product.id}>
+              <article className="product-card" id={product.id} key={product.id}>
                 <ProductArt variant={product.art} />
                 <div className="product-card__body">
                   <span className="product-card__category">{product.category}</span>
@@ -170,24 +171,27 @@ function App() {
               <HeartHandshake size={28} />
               <h3>Bienestar</h3>
               <p>
-                Una experiencia pensada para crear una sensación de pausa y descanso,
-                ayudándote a desconectarte del ritmo diario y volver al cuerpo.
+                El cuarzo es valorado por acompañar estados de calma y relajación profunda.
+                Su presencia crea una sensación de pausa y descanso, ideal para desconectarse
+                del ritmo diario y reconectar con el cuerpo.
               </p>
             </article>
             <article>
               <Sparkles size={28} />
               <h3>Equilibrio</h3>
               <p>
-                Un espacio personal para momentos de meditación, descanso consciente
-                o simplemente para estar.
+                El contacto con el cuarzo favorece una experiencia de estabilidad y armonía.
+                Un apoyo silencioso para momentos de meditación, descanso consciente o
+                simplemente para estar.
               </p>
             </article>
             <article>
               <Leaf size={28} />
               <h3>Uso consciente</h3>
               <p>
-                Diseñado para integrarse fácilmente en tu día a día: en casa, el jardín,
-                una pausa al aire libre o mientras descansas.
+                Diseñado para integrarse fácilmente en tu día a día. Úsalo en casa, al aire libre,
+                en el jardín o mientras descansas viendo una película. Portátil, plegable y fácil
+                de transportar.
               </p>
             </article>
           </div>
